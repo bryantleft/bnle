@@ -10,32 +10,38 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 const projects = [
 	{
 		href: "https://ogling.ai/",
-		icon: ogling,
+		faviconPath: "/favicon.svg",
+		fallbackIcon: ogling,
 		description: "Manga translation",
 	},
 	{
 		href: "https://www.macroni.app/",
-		icon: macroni,
+		faviconPath: "/icon.svg",
+		fallbackIcon: macroni,
 		description: "Desktop automation",
 	},
 	{
 		href: "https://mints.gg/",
-		icon: mints,
+		faviconPath: "/icon.svg",
+		fallbackIcon: mints,
 		description: "TCG collections, prices, and deals",
 	},
 	{
 		href: "https://bruhs.dev/",
-		icon: bruhs,
+		faviconPath: "/favicon.svg",
+		fallbackIcon: bruhs,
 		description: "Home of bruhs.ai, Bruhs Design, and Outside",
 	},
 	{
 		href: "https://shapens.com/",
-		icon: shapens,
+		faviconPath: "/icon.svg",
+		fallbackIcon: shapens,
 		description: "Agent tools and research",
 	},
 	{
 		href: "https://bloxed.ai/",
-		icon: bloxed,
+		faviconPath: "/icon.svg",
+		fallbackIcon: bloxed,
 		description: "AI studio for Roblox",
 	},
 ];
@@ -72,12 +78,20 @@ const profiles = [
 
     <section aria-labelledby="building">
       <h2 id="building" class="text-h2 border-b border-hairline pb-3">Building</h2>
-      <ul role="list" class="divide-y divide-hairline">
-        {projects.map(({ href, icon, description }) => (
+      <ul role="list">
+        {projects.map(({ href, faviconPath, fallbackIcon, description }) => (
           <li>
             <a href={href} target="_blank" rel="noopener noreferrer"
               class="group -mx-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-grape px-2 py-4 transition-colors hover:bg-fill-hover focus-visible:bg-fill-hover active:bg-fill-hover sm:gap-5 sm:py-5">
-              <img src={icon} alt="" width="48" height="48" class="size-10 object-contain sm:size-12" />
+              <img
+                src={new URL(faviconPath, href).href}
+                data-fallback-icon={fallbackIcon}
+                referrerpolicy="no-referrer"
+                alt=""
+                width="48"
+                height="48"
+                class="size-10 object-contain sm:size-12"
+              />
               <span class="grid gap-1">
                 <span class="text-h3 underline-offset-4 group-hover:underline group-focus-visible:underline">{new URL(href).hostname.replace(/^www\./, "")}</span>
                 <span class="text-body text-fg-secondary sm:text-body-sm">{description}</span>
@@ -89,3 +103,20 @@ const profiles = [
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  for (const image of document.querySelectorAll<HTMLImageElement>("img[data-fallback-icon]")) {
+    const fallback = image.dataset.fallbackIcon;
+    if (!fallback) continue;
+
+    const showFallback = () => {
+      image.src = fallback;
+    };
+
+    if (image.complete && image.naturalWidth === 0) {
+      showFallback();
+    } else {
+      image.addEventListener("error", showFallback, { once: true });
+    }
+  }
+</script>
