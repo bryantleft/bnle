@@ -5,7 +5,6 @@ import macroni from "@/assets/projects/macroni.svg?url";
 import mints from "@/assets/projects/mints.svg?url";
 import ogling from "@/assets/projects/ogling.svg?url";
 import shapens from "@/assets/projects/shapens.svg?url";
-import BruhMark from "@/components/BruhMark.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const projects = [
@@ -22,12 +21,12 @@ const projects = [
 	{
 		href: "https://mints.gg/",
 		icon: mints,
-		description: "Trading card scanner",
+		description: "TCG collections, prices, and deals",
 	},
 	{
 		href: "https://bruhs.dev/",
 		icon: bruhs,
-		description: "Design system and tools",
+		description: "Home of bruhs.ai, Bruhs Design, and Outside",
 	},
 	{
 		href: "https://shapens.com/",
@@ -58,10 +57,9 @@ const profiles = [
 
 <BaseLayout>
   <main class="isolate mx-auto grid min-h-dvh w-full max-w-2xl content-center gap-10 px-5 py-8 sm:px-8 sm:py-12 lg:max-w-6xl lg:grid-cols-[4fr_5fr] lg:items-center lg:gap-20 lg:py-16">
-    <header class="grid grid-cols-[minmax(0,max-content)_minmax(2.75rem,1fr)] items-center gap-x-2 lg:flex lg:flex-col lg:items-start">
-      <h1 class="text-display-lg text-balance lg:order-2">Bryant Le</h1>
-      <BruhMark />
-      <nav aria-label="Social profiles" class="col-span-full flex flex-wrap gap-x-4 lg:order-3 lg:mt-4">
+    <header>
+      <h1 class="text-display-lg text-balance">Bryant Le</h1>
+      <nav aria-label="Social profiles" class="mt-2 flex flex-wrap gap-x-4 lg:mt-4">
         {profiles.map(({ name, href, icon }) => (
           <a href={href} target="_blank" rel="noopener noreferrer"
             class="text-body-sm flex min-h-11 min-w-11 items-center gap-2 rounded-seed text-fg-secondary transition-colors hover:text-accent focus-visible:text-accent">
@@ -73,22 +71,17 @@ const profiles = [
     </header>
 
     <section aria-labelledby="building">
-      <div class="mb-3 flex items-center gap-3">
-        <span class="icon-caret-right/20 text-accent" aria-hidden="true"></span>
-        <h2 id="building" class="text-h2">Building</h2>
-        <span class="dither-rule flex-1" aria-hidden="true"></span>
-      </div>
+      <h2 id="building" class="text-h2 border-b border-hairline pb-3">Building</h2>
       <ul role="list" class="divide-y divide-hairline">
         {projects.map(({ href, icon, description }) => (
           <li>
             <a href={href} target="_blank" rel="noopener noreferrer"
-              class="group -mx-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-grape px-2 py-4 transition-colors hover:bg-fill-hover focus-visible:bg-fill-hover active:bg-fill-hover sm:gap-5 sm:py-5">
+              class="group -mx-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-grape px-2 py-4 transition-colors hover:bg-fill-hover focus-visible:bg-fill-hover active:bg-fill-hover sm:gap-5 sm:py-5">
               <img src={icon} alt="" width="48" height="48" class="size-10 object-contain sm:size-12" />
               <span class="grid gap-1">
-                <span class="text-h3">{new URL(href).hostname.replace(/^www\./, "")}</span>
+                <span class="text-h3 underline-offset-4 group-hover:underline group-focus-visible:underline">{new URL(href).hostname.replace(/^www\./, "")}</span>
                 <span class="text-body text-fg-secondary sm:text-body-sm">{description}</span>
               </span>
-              <span class="icon-arrow-up-right/20 text-fg-secondary group-hover:text-accent group-focus-visible:text-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true"></span>
             </a>
           </li>
         ))}
